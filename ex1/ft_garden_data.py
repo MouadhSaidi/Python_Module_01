@@ -18,5 +18,6 @@ def main() -> None:
     Plant2.show()
     Plant3.show()
 
+
 if __name__ == "__main__":
     main()
