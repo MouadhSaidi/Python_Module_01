@@ -1,9 +1,9 @@
 class Plant:
-    def __init__(self, name, height, age):
-        self.name = name
-        self.height = height
-        self._age = age
-        self.growth = 0
+    def __init__(self, name: str, height: float, age: int) -> None:
+        self.name: str = name
+        self.height: float = height
+        self._age: int = age
+        self.growth: float = 0
 
     def show(self) -> None:
         total_height = self.height + self.growth
@@ -16,26 +16,26 @@ class Plant:
         self._age = self._age + 1
 
     def print_growth(self) -> None:
-        print(f"Groth this week: {self.growth}cm")
+        print(f"Growth this week: {self.growth:.1f}cm")
 
 
 def main() -> None:
-    Rose = Plant("Rose", 25, 30)
-    Oak = Plant("Oak", 200, 365)
-    Cactus = Plant("Cactus", 5, 90)
-    Sunflower = Plant("Sunflower", 80, 45)
-    Fern = Plant("Fern", 15, 120)
+    rose = Plant("Rose", 25, 30)
+    oak = Plant("Oak", 200, 365)
+    cactus = Plant("Cactus", 5, 90)
+    sunflower = Plant("Sunflower", 80, 45)
+    fern = Plant("Fern", 15, 120)
     print("=== Plant Factory Output ===")
     print("Created: ", end="")
-    Rose.show()
+    rose.show()
     print("Created: ", end="")
-    Oak.show()
+    oak.show()
     print("Created: ", end="")
-    Cactus.show()
+    cactus.show()
     print("Created: ", end="")
-    Sunflower.show()
+    sunflower.show()
     print("Created: ", end="")
-    Fern.show()
+    fern.show()
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self.height = height
         self.age = age
@@ -9,14 +9,14 @@ class Plant:
 
 
 def main() -> None:
-    Plant1 = Plant("Rose", 25, 30)
-    Plant2 = Plant("Sunflower", 80, 45)
-    Plant3 = Plant("Cactus", 15, 120)
+    rose = Plant("Rose", 25, 30)
+    sunflower = Plant("Sunflower", 80, 45)
+    cactus = Plant("Cactus", 15, 120)
 
     print("=== Garden Plant Registry ===")
-    Plant1.show()
-    Plant2.show()
-    Plant3.show()
+    rose.show()
+    sunflower.show()
+    cactus.show()
 
 
 if __name__ == "__main__":

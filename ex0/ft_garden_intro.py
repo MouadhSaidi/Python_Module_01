@@ -1,8 +1,8 @@
-def ft_garden_intro(Plant: str, Height: int, Age: int) -> None:
+def ft_garden_intro(plant: str, height: int, age: int) -> None:
     print("=== Welcome to My Garden ===")
-    print(f"Plant: {Plant}")
-    print(f"Height: {Height}cm")
-    print(f"Age: {Age} days")
+    print(f"Plant: {plant}")
+    print(f"Height: {height}cm")
+    print(f"Age: {age} days")
     print("\n=== End of Program ===")
 
 

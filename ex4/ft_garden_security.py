@@ -1,20 +1,20 @@
 class Plant:
-    def __init__(self, name, height, age):
-        self._name = name
-        self._height = height
+    def __init__(self, name: str, height: float, age: int) -> None:
+        self._name: str = name
+        self._height: float = height
         if (height < 0):
             self._height = 0
             print(f"{self._name}: Error, height can't be negative")
             print("plant height is now 0cm (default)")
-        self._age = age
+        self._age: int = age
         if (age < 0):
             self._age = 0
-            print(f"{self._name}: Error, height can't be negative")
-            print("plant height is now 0 days (default)")
-        self._growth = 0
+            print(f"{self._name}: Error, age can't be negative")
+            print("plant age is now 0 days (default)")
+        self._growth: float = 0
 
     def show(self) -> None:
-        print(f"{self._name}: ", self.get_height(), "cm, ", end="")
+        print(f"{self._name}: ", self.get_height(), "cm, ", end="", sep="")
         print(self.get_age(), "days old")
 
     def grow(self) -> None:
@@ -24,14 +24,15 @@ class Plant:
         self._age = self._age + 1
 
     def print_growth(self) -> None:
-        print(f"Groth this week: {self._growth}cm")
+        print(f"Growth this week: {self._growth:.1f}cm")
 
-    def set_height(self, height: int) -> None:
+    def set_height(self, height: float) -> None:
         if (height < 0):
             print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
         else:
             print(f"Height updated: {height}cm")
+            self._growth = 0.0
             self._height = height
 
     def set_age(self, age: int) -> None:
@@ -42,7 +43,7 @@ class Plant:
             print(f"Age updated: {age} days")
             self._age = age
 
-    def get_height(self) -> int:
+    def get_height(self) -> float:
         total_height = self._height + self._growth
         return total_height
 
@@ -52,18 +53,18 @@ class Plant:
 
 def main() -> None:
     print("=== Garden Security System ===")
-    Rose = Plant("Rose", 15, 10)
+    rose = Plant("Rose", 15, 10)
     print("Plant created: ", end="")
-    Rose.show()
-    print("\n")
-    Rose.set_height(25)
-    Rose.set_age(30)
-    print("\n")
-    Rose.set_height(-10)
-    Rose.set_age(-20)
-    print("\n")
-    print("Current state: ")
-    Rose.show()
+    rose.show()
+    print()
+    rose.set_height(25)
+    rose.set_age(30)
+    print()
+    rose.set_height(-10)
+    rose.set_age(-20)
+    print()
+    print("Current state: ", end="")
+    rose.show()
 
 
 if __name__ == "__main__":
